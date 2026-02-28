@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Angular Material / Reactive Form</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+
+  <div class="form-wrapper">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <span class="topbar-brand">EVNT.</span>
+      <div class="toggle-wrap">
+        <span>Light</span>
+        <label class="toggle">
+          <input type="checkbox" id="themeToggle" onchange="toggleTheme()" />
+          <span class="toggle-slider"></span>
+        </label>
+        <span>Dark</span>
+      </div>
+    </div>
+
+    <!-- CARD -->
+    <div class="card">
+
+      <div class="card-head">
+        <p class="card-eyebrow">Angular Material / Reactive Form</p>
+        <h2>REGISTER YOUR ACCOUNT</h2>
+        <p>Fill in your details below. Fields marked * are required.</p>
+      </div>
+
+      <form id="regForm" novalidate>
+
+        <!-- USERNAME -->
+        <div class="mat-field">
+          <input type="text" id="username" placeholder=" " autocomplete="off" />
+          <label for="username">Username</label>
+          <div class="field-msg" id="usernameMsg"></div>
+        </div>
+
+        <!-- EMAIL -->
+        <div class="mat-field">
+          <input type="email" id="email" placeholder=" " autocomplete="off" />
+          <label for="email">Email *</label>
+          <div class="field-msg" id="emailMsg"></div>
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="mat-field">
+          <input type="password" id="password" placeholder=" " autocomplete="off" oninput="checkPassword()" />
+          <label for="password">Password *</label>
+          <div class="strength-bar" id="strengthBar" style="display:none">
+            <div class="strength-seg" id="seg1"></div>
+            <div class="strength-seg" id="seg2"></div>
+            <div class="strength-seg" id="seg3"></div>
+            <div class="strength-seg" id="seg4"></div>
+          </div>
+          <div class="field-msg" id="passMsg"></div>
+        </div>
+
+        <!-- GENDER -->
+        <div class="gender-group">
+          <span class="gender-label">Gender</span>
+          <div class="radio-options">
+            <label class="radio-option">
+              <input type="radio" name="gender" value="Male" />
+              <span class="radio-dot"></span>
+              <span>Male</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="gender" value="Female" />
+              <span class="radio-dot"></span>
+              <span>Female</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="gender" value="Other" />
+              <span class="radio-dot"></span>
+              <span>Other</span>
+            </label>
+          </div>
+          <div class="field-msg" id="genderMsg"></div>
+        </div>
+
+        <!-- ADDRESS -->
+        <div class="mat-field">
+          <input type="text" id="address" placeholder=" " autocomplete="off" />
+          <label for="address">Address</label>
+          <div class="field-msg" id="addressMsg"></div>
+        </div>
+
+        <!-- BIRTH DATE -->
+        <div class="mat-field">
+          <input type="date" id="dob" />
+          <label for="dob">Birth Date *</label>
+          <div class="field-msg" id="dobMsg"></div>
+        </div>
+
+        <!-- HOW DID YOU HEAR (dropdown with floating label) -->
+        <div class="custom-select-wrap">
+          <label for="source">How did you hear about us?</label>
+          <select id="source">
+            <option value="" disabled selected></option>
+            <option value="Instagram">Instagram</option>
+            <option value="Friend">Friend / Referral</option>
+            <option value="TikTok">TikTok</option>
+            <option value="Popup">Pop-up Event</option>
+            <option value="Other">Other</option>
+          </select>
+          <span class="custom-select-arrow">▾</span>
+          <div class="field-msg" id="sourceMsg"></div>
+        </div>
+
+        <!-- SKILL SLIDER -->
+        <div class="slider-group">
+          <div class="slider-label-row">
+            <span class="slider-label">Angular Skill Level</span>
+            <span class="slider-value" id="sliderVal">5</span>
+          </div>
+          <input
+            type="range"
+            id="skillSlider"
+            min="1" max="10" value="5"
+            oninput="document.getElementById('sliderVal').textContent = this.value"
+          />
+        </div>
+
+        <button type="submit" class="btn-submit">CLICK HERE →</button>
+
+      </form>
+
+      <!-- SUCCESS -->
+      <div class="success-overlay" id="successOverlay">
+        <div class="check-mark">✓</div>
+        <h3>YOU'RE IN.</h3>
+        <p>Registration confirmed. Check your email<br/>for your access code before the event.</p>
+      </div>
+
+      <!-- COMPONENT SECTION -->
+      <hr class="section-divider" />
+      <p class="section-eyebrow">Angular Material Components</p>
+      <p class="section-title">BUILT-IN UI COMPONENTS</p>
+
+      <div class="comp-grid">
+
+        <!-- CARD — event speaker profile -->
+        <div class="comp-card">
+          <div class="comp-preview">
+            <div class="mat-card-demo">
+              <div class="mat-card-avatar">
+                <div class="avatar-circle">JR</div>
+                <div class="avatar-info">
+                  <span class="avatar-name">Juan Reyes</span>
+                  <span class="avatar-role">Keynote Speaker</span>
+                </div>
+              </div>
+              <div class="mat-card-bar"></div>
+              <div class="mat-card-bar short"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHECKBOX — event preferences -->
+        <div class="comp-card">
+          <div class="comp-preview">
+            <div class="mat-checkbox-list">
+              <label class="mat-checkbox-item indeterminate">
+                <input type="checkbox" id="cb-all" />
+                <span class="mat-checkbox-box"></span>
+                <span class="cb-label">All Sessions</span>
+              </label>
+              <label class="mat-checkbox-item">
+                <input type="checkbox" id="cb-draft" checked />
+                <span class="mat-checkbox-box"></span>
+                <span class="cb-label">Opening Night</span>
+              </label>
+              <label class="mat-checkbox-item">
+                <input type="checkbox" id="cb-progress" checked />
+                <span class="mat-checkbox-box"></span>
+                <span class="cb-label">Workshop Day</span>
+              </label>
+              <label class="mat-checkbox-item">
+                <input type="checkbox" id="cb-submitted" />
+                <span class="mat-checkbox-box"></span>
+                <span class="cb-label">After Party</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHIPS — attendee interests -->
+        <div class="comp-card">
+          <div class="comp-preview">
+            <p class="chips-title">Your Interests</p>
+            <div class="chips-wrap">
+              <span class="chip active" onclick="toggleChip(this)">Design</span>
+              <span class="chip"        onclick="toggleChip(this)">Music</span>
+              <span class="chip active" onclick="toggleChip(this)">Tech Talks</span>
+              <span class="chip"        onclick="toggleChip(this)">Networking</span>
+              <span class="chip"        onclick="toggleChip(this)">Art</span>
+              <span class="chip"        onclick="toggleChip(this)">Photography</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /.comp-grid -->
+
+    </div><!-- /.card -->
+
+  </div><!-- /.form-wrapper -->
+
+  <script>
+    /* ── THEME TOGGLE ──────────────────────── */
+    function toggleTheme() {
+      const dark = document.getElementById('themeToggle').checked;
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    }
+
+    /* ── FLOATING LABEL FIX FOR SELECT ────── */
+    document.getElementById('source').addEventListener('change', function () {
+      this.closest('.custom-select-wrap').classList.toggle('has-value', this.value !== '');
+    });
+
+    /* ── PASSWORD STRENGTH ─────────────────── */
+    function checkPassword() {
+      const pw    = document.getElementById('password').value;
+      const msg   = document.getElementById('passMsg');
+      const bar   = document.getElementById('strengthBar');
+      const input = document.getElementById('password');
+      const segs  = ['seg1','seg2','seg3','seg4'].map(id => document.getElementById(id));
+
+      segs.forEach(s => s.className = 'strength-seg');
+      bar.style.display = pw ? 'flex' : 'none';
+
+      if (!pw) { msg.textContent = ''; msg.className = 'field-msg'; input.className = ''; return; }
+
+      if (!/^[a-zA-Z]/.test(pw)) {
+        setMsg(msg, 'Must start with a letter', 'error');
+        input.className = 'invalid'; segs[0].classList.add('active','s1'); return;
+      }
+      if (!/^[a-zA-Z0-9]+$/.test(pw)) {
+        setMsg(msg, 'Only letters and numbers allowed', 'error');
+        input.className = 'invalid'; segs[0].classList.add('active','s1'); return;
+      }
+      if (pw.length < 8) {
+        setMsg(msg, `${8 - pw.length} more character(s) needed`, 'error');
+        input.className = 'invalid'; segs[0].classList.add('active','s1'); return;
+      }
+
+      let score = 2;
+      if (/[0-9]/.test(pw)) score++;
+      if (pw.length >= 12)  score++;
+
+      const cls    = ['s1','s2','s3','s4'];
+      const labels = ['Weak','Fair','Good','Strong'];
+      for (let i = 0; i < score; i++) segs[i].classList.add('active', cls[score - 1]);
+      setMsg(msg, labels[score - 1], score >= 3 ? 'success' : 'error');
+      input.className = score >= 2 ? 'valid' : 'invalid';
+    }
+
+    /* ── LIVE DOB CHECK ────────────────────── */
+    document.getElementById('dob').addEventListener('change', function () {
+      const year = new Date(this.value).getFullYear();
+      const msg  = document.getElementById('dobMsg');
+      if (year <= 2006) {
+        this.className = 'valid'; setMsg(msg, '✓ Age verified', 'success');
+      } else {
+        this.className = 'invalid'; setMsg(msg, '✗ Must be born in 2006 or earlier', 'error');
+      }
+    });
+
+    /* ── FORM SUBMIT ───────────────────────── */
+    document.getElementById('regForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      let valid = true;
+
+      function checkField(id, msgId, rule, errText) {
+        const el  = document.getElementById(id);
+        const msg = document.getElementById(msgId);
+        if (rule(el.value)) {
+          el.className = 'valid'; setMsg(msg, '✓ Looks good', 'success');
+        } else {
+          el.className = 'invalid'; setMsg(msg, '✗ ' + errText, 'error'); valid = false;
+        }
+      }
+
+      checkField('username', 'usernameMsg', v => v.trim().length >= 2, 'Enter a username');
+      checkField('email',    'emailMsg',    v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), 'Enter a valid email');
+      checkField('address',  'addressMsg',  v => v.trim().length >= 2, 'Enter your address');
+      checkField('source',   'sourceMsg',   v => v !== '', 'Please select an option');
+
+      // Gender
+      const picked    = document.querySelector('input[name="gender"]:checked');
+      const genderMsg = document.getElementById('genderMsg');
+      if (picked) {
+        setMsg(genderMsg, '✓ Looks good', 'success');
+      } else {
+        setMsg(genderMsg, '✗ Please select a gender', 'error'); valid = false;
+      }
+
+      // DOB
+      const dob    = document.getElementById('dob');
+      const dobMsg = document.getElementById('dobMsg');
+      if (dob.value && new Date(dob.value).getFullYear() <= 2006) {
+        dob.className = 'valid'; setMsg(dobMsg, '✓ Age verified', 'success');
+      } else {
+        dob.className = 'invalid';
+        setMsg(dobMsg, dob.value ? '✗ Must be born in 2006 or earlier' : '✗ Birth date required', 'error');
+        valid = false;
+      }
+
+      // Password
+      const pw    = document.getElementById('password').value;
+      const pwMsg = document.getElementById('passMsg');
+      if (/^[a-zA-Z][a-zA-Z0-9]{7,}$/.test(pw)) {
+        document.getElementById('password').className = 'valid';
+      } else {
+        document.getElementById('password').className = 'invalid';
+        setMsg(pwMsg, '✗ Min 8 alphanumeric chars, must start with a letter', 'error');
+        valid = false;
+      }
+
+      if (valid) {
+        document.getElementById('regForm').style.display = 'none';
+        document.getElementById('successOverlay').classList.add('show');
+      }
+    });
+
+    /* ── CHIP TOGGLE ───────────────────────── */
+    function toggleChip(el) {
+      el.classList.toggle('active');
+    }
+
+    /* ── CHECKBOX INDETERMINATE LOGIC ──────── */
+    const cbAll      = document.getElementById('cb-all');
+    const cbChildren = ['cb-draft','cb-progress','cb-submitted'].map(id => document.getElementById(id));
+
+    function updateAllState() {
+      const checkedCount = cbChildren.filter(c => c.checked).length;
+      const allItem = cbAll.closest('.mat-checkbox-item');
+      if (checkedCount === 0) {
+        cbAll.checked = false;
+        allItem.classList.remove('indeterminate');
+      } else if (checkedCount === cbChildren.length) {
+        cbAll.checked = true;
+        allItem.classList.remove('indeterminate');
+      } else {
+        cbAll.checked = false;
+        allItem.classList.add('indeterminate');
+      }
+    }
+
+    cbChildren.forEach(cb => cb.addEventListener('change', updateAllState));
+
+    cbAll.addEventListener('change', function () {
+      const allItem = this.closest('.mat-checkbox-item');
+      allItem.classList.remove('indeterminate');
+      cbChildren.forEach(cb => cb.checked = this.checked);
+    });
+
+    // set initial state
+    updateAllState();
+
+    /* ── HELPER ────────────────────────────── */
+    function setMsg(el, text, type) {
+      el.textContent = text;
+      el.className   = 'field-msg ' + type;
+    }
+  </script>
+
+</body>
+</html>

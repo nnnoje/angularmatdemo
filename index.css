@@ -1,0 +1,635 @@
+/* ============================================
+   EVENT REGISTRATION — index.css
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap');
+
+/* ── TOKENS ─────────────────────────────── */
+:root {
+  --bg:         #f0ede8;
+  --surface:    #ffffff;
+  --text:       #0a0a0a;
+  --muted:      #777777;
+  --border:     #0a0a0a;
+  --accent:     #1a3bff;
+  --error:      #cc0000;
+  --success:    #1a6e2e;
+  --input-bg:   #fafaf7;
+  --shadow:     3px 3px 0px #0a0a0a;
+  --field-bg:   #3d3646;
+  --field-text: #f0ede8;
+}
+
+[data-theme="dark"] {
+  --bg:         #0a0a0a;
+  --surface:    #141414;
+  --text:       #f0ede8;
+  --muted:      #666666;
+  --border:     #f0ede8;
+  --accent:     #4d6aff;
+  --error:      #ff4d4d;
+  --success:    #44cc66;
+  --input-bg:   #1c1c1c;
+  --shadow:     3px 3px 0px #f0ede8;
+  --field-bg:   #2a2435;
+  --field-text: #f0ede8;
+}
+
+/* ── RESET ───────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Space Mono', monospace;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 16px;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ── WRAPPER ─────────────────────────────── */
+.form-wrapper {
+  width: 100%;
+  max-width: 580px;
+}
+
+/* ── TOPBAR ──────────────────────────────── */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.topbar-brand {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  transition: color 0.3s;
+}
+
+.toggle-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.toggle { position: relative; width: 40px; height: 20px; cursor: pointer; }
+.toggle input { opacity: 0; width: 0; height: 0; }
+
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: var(--muted);
+  border: 2px solid var(--border);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  width: 12px; height: 12px;
+  left: 2px; top: 2px;
+  background: var(--bg);
+  transition: transform 0.3s, background 0.3s;
+}
+
+.toggle input:checked + .toggle-slider           { background: var(--accent); }
+.toggle input:checked + .toggle-slider::before   { transform: translateX(18px); }
+
+/* ── CARD ────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  padding: 40px;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.card-head {
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--border);
+  transition: border-color 0.3s;
+}
+
+.card-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.card-head h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 34px;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--text);
+}
+
+.card-head p {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 6px;
+  line-height: 1.75;
+}
+
+/* ── MATERIAL FLOATING LABEL FIELDS ─────── */
+.mat-field {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.mat-field input,
+.mat-field select {
+  width: 100%;
+  padding: 20px 14px 8px;
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  color: var(--field-text);
+  background: var(--field-bg);
+  border: none;
+  border-bottom: 2px solid transparent;
+  outline: none;
+  -webkit-appearance: none;
+  transition: border-color 0.2s, background 0.3s;
+}
+
+.mat-field select option {
+  background: var(--field-bg);
+  color: var(--field-text);
+}
+
+.mat-field label {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  color: var(--field-text);
+  opacity: 0.65;
+  pointer-events: none;
+  transition: top 0.2s, font-size 0.2s, opacity 0.2s, transform 0.2s;
+}
+
+/* float label up when focused or has value */
+.mat-field input:focus ~ label,
+.mat-field input:not(:placeholder-shown) ~ label,
+.mat-field select:focus ~ label,
+.mat-field.has-value label {
+  top: 8px;
+  transform: none;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+.mat-field input:focus,
+.mat-field select:focus       { border-bottom-color: var(--accent); }
+.mat-field input.invalid      { border-bottom-color: var(--error); }
+.mat-field input.valid        { border-bottom-color: var(--success); }
+.mat-field select.invalid     { border-bottom-color: var(--error); }
+.mat-field select.valid       { border-bottom-color: var(--success); }
+
+/* date input — label always floated */
+.mat-field input[type="date"] ~ label {
+  top: 8px;
+  transform: none;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+.mat-field input[type="date"] {
+  color-scheme: dark;
+}
+
+/* ── FIELD MESSAGES ──────────────────────── */
+.field-msg {
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  margin-top: 4px;
+  min-height: 13px;
+  padding-left: 2px;
+}
+.field-msg.error   { color: var(--error); }
+.field-msg.success { color: var(--success); }
+
+/* ── STRENGTH BAR ────────────────────────── */
+.strength-bar { display: flex; gap: 3px; margin-top: 6px; }
+.strength-seg {
+  height: 2px; flex: 1;
+  background: var(--border);
+  opacity: 0.2;
+  transition: background 0.3s, opacity 0.3s;
+}
+.strength-seg.active { opacity: 1; }
+.strength-seg.s1 { background: var(--error); }
+.strength-seg.s2 { background: #ff8800; }
+.strength-seg.s3 { background: #a8c800; }
+.strength-seg.s4 { background: var(--success); }
+
+/* ── GENDER RADIO ────────────────────────── */
+.gender-group { margin-bottom: 20px; }
+
+.gender-label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.radio-options { display: flex; gap: 20px; flex-wrap: wrap; }
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--muted);
+  user-select: none;
+}
+
+.radio-option input[type="radio"] { display: none; }
+
+.radio-dot {
+  width: 18px; height: 18px;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s;
+  flex-shrink: 0;
+}
+
+.radio-dot::after {
+  content: '';
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.radio-option input:checked ~ .radio-dot              { border-color: var(--accent); }
+.radio-option input:checked ~ .radio-dot::after       { opacity: 1; }
+.radio-option input:checked ~ span:last-child         { color: var(--text); }
+
+/* ── SKILL SLIDER ────────────────────────── */
+.slider-group { margin-bottom: 20px; }
+
+.slider-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.slider-label {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.slider-value {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  color: var(--accent);
+  line-height: 1;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 3px;
+  background: var(--border);
+  outline: none;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+input[type="range"]:hover { opacity: 1; }
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--border);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+/* ── DROPDOWN LIST (custom) ──────────────── */
+.custom-select-wrap {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.custom-select-wrap select {
+  width: 100%;
+  padding: 20px 14px 8px;
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  color: var(--field-text);
+  background: var(--field-bg);
+  border: none;
+  border-bottom: 2px solid transparent;
+  outline: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.3s;
+}
+
+.custom-select-wrap select:focus { border-bottom-color: var(--accent); }
+.custom-select-wrap select.invalid { border-bottom-color: var(--error); }
+.custom-select-wrap select.valid   { border-bottom-color: var(--success); }
+
+.custom-select-wrap label {
+  position: absolute;
+  left: 14px;
+  top: 8px;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--field-text);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.custom-select-arrow {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--field-text);
+  opacity: 0.5;
+  pointer-events: none;
+  font-size: 10px;
+}
+
+/* ── BUTTON ──────────────────────────────── */
+.btn-submit {
+  width: 100%;
+  padding: 13px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  color: #fff;
+  background: var(--text);
+  border: 2px solid var(--border);
+  cursor: pointer;
+  margin-top: 6px;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+.btn-submit:hover  { background: var(--accent); box-shadow: var(--shadow); }
+.btn-submit:active { transform: translate(2px, 2px); box-shadow: none; }
+
+/* ── SUCCESS STATE ───────────────────────── */
+.success-overlay      { display: none; text-align: center; padding: 40px 0 16px; }
+.success-overlay.show { display: block; }
+
+.check-mark {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 64px;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.success-overlay h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  margin: 10px 0 8px;
+  color: var(--text);
+}
+
+.success-overlay p {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* ── SECTION DIVIDER ─────────────────────── */
+.section-divider {
+  border: none;
+  border-top: 2px solid var(--border);
+  margin: 36px 0 24px;
+  transition: border-color 0.3s;
+}
+
+.section-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+
+/* ── COMPONENT GRID ──────────────────────── */
+.comp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.comp-card {
+  border: 2px solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.2s;
+}
+
+.comp-card:hover { box-shadow: var(--shadow); }
+
+.comp-preview {
+  background: var(--input-bg);
+  border-bottom: 2px solid var(--border);
+  padding: 18px 16px;
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.comp-info { padding: 14px 16px; }
+
+.comp-info h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.comp-info p {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* ── MAT CARD DEMO ───────────────────────── */
+.mat-card-demo {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  width: 100%;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.mat-card-avatar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+
+.avatar-circle {
+  width: 32px; height: 32px;
+  background: var(--accent);
+  color: #fff;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1.5px solid var(--border);
+}
+
+.avatar-info { display: flex; flex-direction: column; gap: 2px; }
+.avatar-name { font-size: 11px; font-weight: 700; color: var(--text); }
+.avatar-role { font-size: 9px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+
+.mat-card-bar  { height: 8px; background: var(--border); opacity: 0.25; border-radius: 1px; }
+.mat-card-bar.short { width: 60%; }
+
+/* ── MAT CHECKBOX ────────────────────────── */
+.mat-checkbox-list { display: flex; flex-direction: column; gap: 10px; }
+
+.mat-checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.mat-checkbox-item input[type="checkbox"] { display: none; }
+
+.mat-checkbox-box {
+  width: 16px; height: 16px;
+  border: 2px solid var(--border);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, border-color 0.15s;
+  position: relative;
+}
+
+.mat-checkbox-box::after {
+  content: '';
+  width: 8px; height: 5px;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(-45deg) translateY(-1px);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.mat-checkbox-item input:checked ~ .mat-checkbox-box {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.mat-checkbox-item input:checked ~ .mat-checkbox-box::after { opacity: 1; }
+.mat-checkbox-item input:checked ~ .cb-label { color: var(--text); }
+
+/* indeterminate dash */
+.mat-checkbox-item.indeterminate .mat-checkbox-box {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.mat-checkbox-item.indeterminate .mat-checkbox-box::after {
+  width: 8px; height: 0;
+  border-left: none;
+  border-bottom: 2px solid #fff;
+  transform: none;
+  opacity: 1;
+  position: absolute;
+}
+
+/* ── MAT CHIPS ───────────────────────────── */
+.chips-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.chips-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 100px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  user-select: none;
+}
+
+.chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.chip.active::before { content: '✓ '; font-size: 9px; }
+
+/* ── RESPONSIVE ──────────────────────────── */
+@media (max-width: 540px) {
+  .card      { padding: 24px 18px; }
+  .comp-grid { grid-template-columns: 1fr; }
+}
